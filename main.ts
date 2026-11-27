@@ -15,6 +15,15 @@ function outputDir(): string {
 }
 
 function main(): void {
+  // The gate: entry.txt must hold 1-200 characters of UTF-8 text,
+  // not only white space. Refuse to write a line that cannot be graded.
+  if (
+    EXCUSE.length < 1 ||
+    EXCUSE.length > 200 ||
+    EXCUSE.trim().length === 0
+  ) {
+    throw new Error("entry line outside the 1-200 character gate");
+  }
   const dir = outputDir();
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "entry.txt"), EXCUSE, "utf8");
